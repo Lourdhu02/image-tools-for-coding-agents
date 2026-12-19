@@ -1,0 +1,70 @@
+name: Bug report
+description: A command crashes, gives a wrong result or behaves differently from the docs
+title: "bug: "
+labels: ["type/bug", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For security problems use SECURITY.md instead.
+        For wrong or unstable JSON fields, use the output contract form.
+        Never attach real screenshots that may contain private data. Use a synthetic or public image.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Output of `peekpx --version`, or the commit hash.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The exact command line you ran.
+      placeholder: "peekpx zoom screenshot.png --region 1200,340,200,80 --out crop.png"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input image
+      description: Format, width and height, and a link or attachment if you can share it safely.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the JSON output and the exit code.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `doctor`
+      render: json
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: Any image I attached contains no private data, and I removed its metadata.
+          required: true

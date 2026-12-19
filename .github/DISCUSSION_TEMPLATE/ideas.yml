@@ -1,0 +1,33 @@
+labels: ["status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas start here and become issues once there is a concrete proposal.
+        Failure cases are the most useful thing you can share: a task where an agent missed something in an image.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of idea
+      options:
+        - A failure case from an agent session
+        - A new command
+        - A change to an existing command
+        - Agent or host integration
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe it
+      description: For a failure case, give the image size, what the agent was asked, and what it missed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have not attached private screenshots or images with personal metadata.
+          required: true

@@ -1,0 +1,22 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check README.md, docs/CLI-CONTRACT.md and existing discussions first.
+        Security questions about a possible vulnerability belong in a private report (SECURITY.md).
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: Commands, JSON output and exit codes, if any.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Tool version, operating system, and the agent or MCP host you use.

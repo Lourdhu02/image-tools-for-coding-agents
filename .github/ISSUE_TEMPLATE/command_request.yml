@@ -1,0 +1,46 @@
+name: Command request
+description: Propose a new image command, tied to an agent task it unblocks
+title: "command: "
+labels: ["type/feature", "area/cli", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New commands are added only when an existing one cannot do the job.
+        The tool runs locally and does not run models (OCR, captioning); see ROADMAP.md for scope.
+  - type: textarea
+    id: task
+    attributes:
+      label: Agent task it unblocks
+      description: What was the agent asked to do, and what did it miss or get wrong without this command?
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Typical input
+      description: Image type and size, for example "4K browser screenshot" or "20000 x 15000 scan".
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Proposed command and options
+      placeholder: "peekpx measure screenshot.png --from 120,40 --to 860,40"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Expected JSON result
+      description: The `result` object you would want back. See docs/CLI-CONTRACT.md for the envelope.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Why existing commands are not enough
+      description: Which of inspect, zoom, tile, grid, diff, contact-sheet, annotate, blur or convert did you try?
+    validations:
+      required: true

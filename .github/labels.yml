@@ -1,0 +1,79 @@
+# Single source of truth for repository labels.
+# Apply with `gh label create "<name>" --color "<colour>" --description "<description>" --force`.
+# See docs/MAINTAINING.md#labels.
+
+# Type: exactly one per issue or pull request.
+- name: type/bug
+  color: d73a4a
+  description: Something does not work as documented
+- name: type/feature
+  color: 0e8a16
+  description: New command, option or behaviour
+- name: type/docs
+  color: 0075ca
+  description: Documentation only
+- name: type/chore
+  color: cfd3d7
+  description: Maintenance, CI, dependencies or tooling
+
+# Status: at most one.
+- name: status/needs-triage
+  color: fbca04
+  description: Not yet reviewed by a maintainer
+- name: status/needs-info
+  color: fef2c0
+  description: Waiting for the reporter to answer a question
+- name: status/accepted
+  color: c2e0c6
+  description: In scope and wanted; ready for work
+- name: status/blocked
+  color: b60205
+  description: Cannot progress until something else is resolved
+
+# Flags.
+- name: good first issue
+  color: 7057ff
+  description: Small, well defined and suitable for a first contribution
+- name: help wanted
+  color: 008672
+  description: Accepted work the maintainer would welcome help with
+- name: priority/high
+  color: e11d21
+  description: Handle before other accepted work
+- name: breaking-change
+  color: b60205
+  description: Changes JSON output, exit codes, coordinates or removes behaviour
+- name: security
+  color: ee0701
+  description: Security hardening or a disclosed vulnerability fix
+
+# Resolution.
+- name: duplicate
+  color: cccccc
+  description: Already reported in another issue
+- name: wontfix
+  color: ffffff
+  description: Out of scope or declined
+
+# Area: one or more.
+- name: area/cli
+  color: 1d76db
+  description: Command-line interface, options and exit codes
+- name: area/json-output
+  color: 1d76db
+  description: JSON output fields, schemas and schema_version
+- name: area/diff
+  color: 1d76db
+  description: Comparing images and reporting changed regions
+- name: area/tiling
+  color: 1d76db
+  description: Tiling, zoom and handling very large images
+- name: area/skill
+  color: 1d76db
+  description: SKILL.md and agent plugin folders
+- name: area/mcp
+  color: 1d76db
+  description: Optional MCP server
+- name: area/packaging
+  color: 1d76db
+  description: Build, install, dependencies and releases

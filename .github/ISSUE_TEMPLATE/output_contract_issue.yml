@@ -1,0 +1,56 @@
+name: Output contract issue
+description: JSON output is wrong, inconsistent between runs or platforms, or changed without notice
+title: "json: "
+labels: ["type/bug", "area/json-output", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The JSON output is the public contract (docs/CLI-CONTRACT.md). Reports here are treated as high priority.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Field has the wrong value
+        - Field missing or renamed
+        - Field type or unit changed
+        - Coordinates do not match the image
+        - Output differs between platforms or runs
+        - Output is not valid JSON, or there is extra text on standard output
+        - Exit code does not match the docs
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "`tool_version` and `schema_version` from the output, and the previous version if this is a change."
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual output
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+      description: Link the section of docs/CLI-CONTRACT.md or SKILL.md you relied on.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: consumer
+    attributes:
+      label: What broke
+      description: Which agent, script or MCP host was parsing it, and how it failed.

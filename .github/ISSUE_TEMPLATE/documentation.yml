@@ -1,0 +1,28 @@
+name: Documentation
+description: Something in the README, docs or SKILL.md is wrong, missing or unclear
+title: "docs: "
+labels: ["type/docs", "status/needs-triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page or file
+      description: Link or path, with the heading if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+  - type: checkboxes
+    id: skill
+    attributes:
+      label: Agent impact
+      options:
+        - label: This affects SKILL.md, so an agent may call a command wrongly.

@@ -1,0 +1,43 @@
+name: Feature request
+description: Propose a change to an existing command, the skill file or packaging
+title: "feat: "
+labels: ["type/feature", "status/needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a new image command, use the command request form.
+        Please do not start coding until the issue is labelled `status/accepted`.
+        Check ROADMAP.md first; some things are out of scope on purpose.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use case
+      description: What were you or your agent trying to do, and what got in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Example command and the JSON you would expect back.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - CLI
+        - JSON output
+        - diff
+        - Tiling and zoom
+        - Skill file and plugins
+        - MCP server
+        - Packaging and install
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including how you work around it today.

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you refer to this software, please cite it using these metadata."
+type: software
+title: "Image Tools for Coding Agents"
+abstract: >-
+  A planned local command-line tool, agent skill file and optional MCP server
+  that let coding agents inspect images at native resolution: crop, tile,
+  overlay coordinate grids, compare screenshots and report the results as JSON.
+authors:
+  - alias: Lourdhu02
+repository-code: "https://github.com/Lourdhu02/image-tools-for-coding-agents"
+license: MIT
+keywords:
+  - coding agents
+  - image inspection
+  - screenshot diff
+  - command-line tool
+  - agent skill
