@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/doctor.schema.json",
+  "title": "peekpx doctor output",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "enum": [
+        "doctor",
+        null
+      ]
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "python",
+        "platform",
+        "pillow",
+        "formats",
+        "features",
+        "limits",
+        "font",
+        "fit_profiles",
+        "mcp",
+        "checks"
+      ],
+      "properties": {
+        "python": {
+          "type": "object",
+          "required": [
+            "version",
+            "implementation"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "implementation": {
+              "type": "string"
+            }
+          }
+        },
+        "platform": {
+          "type": "object",
+          "required": [
+            "system",
+            "release",
+            "machine"
+          ],
+          "properties": {
+            "system": {
+              "type": "string"
+            },
+            "release": {
+              "type": "string"
+            },
+            "machine": {
+              "type": "string"
+            }
+          }
+        },
+        "pillow": {
+          "type": "object",
+          "required": [
+            "version",
+            "meets_minimum"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "meets_minimum": {
+              "type": "boolean"
+            }
+          }
+        },
+        "formats": {
+          "type": "object",
+          "required": [
+            "read",
+            "write"
+          ],
+          "properties": {
+            "read": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "write": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "features": {
+          "type": "object",
+          "required": [
+            "webp",
+            "avif",
+            "freetype",
+            "libjpeg_turbo",
+            "littlecms"
+          ],
+          "properties": {
+            "webp": {
+              "type": "boolean"
+            },
+            "avif": {
+              "type": "boolean"
+            },
+            "freetype": {
+              "type": "boolean"
+            },
+            "libjpeg_turbo": {
+              "type": "boolean"
+            },
+            "littlecms": {
+              "type": "boolean"
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "required": [
+            "max_pixels_default",
+            "max_pixels_ceiling",
+            "webp_max_dimension"
+          ],
+          "properties": {
+            "max_pixels_default": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_pixels_ceiling": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "webp_max_dimension": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "font": {
+          "type": "object",
+          "required": [
+            "available",
+            "source"
+          ],
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "source": {
+              "enum": [
+                "bundled",
+                "pillow"
+              ]
+            }
+          }
+        },
+        "fit_profiles": {
+          "type": "object",
+          "required": [
+            "checked_on",
+            "profiles"
+          ],
+          "properties": {
+            "checked_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "profiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "mcp": {
+          "type": "object",
+          "required": [
+            "installed"
+          ],
+          "properties": {
+            "installed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "ok",
+              "message"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

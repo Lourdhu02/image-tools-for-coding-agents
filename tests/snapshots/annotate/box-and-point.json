@@ -1,0 +1,41 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "annotate",
+  "ok": true,
+  "result": {
+    "source": {
+      "path": "<tmp>/before.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "orientation_applied": false
+    },
+    "marks": [
+      {
+        "kind": "box",
+        "region": {
+          "x": 20,
+          "y": 20,
+          "width": 121,
+          "height": 31
+        },
+        "label": "Save"
+      },
+      {
+        "kind": "point",
+        "x": 250,
+        "y": 150,
+        "label": null
+      }
+    ],
+    "output": {
+      "path": "<tmp>/marked.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "bytes": "<bytes>"
+    }
+  },
+  "warnings": []
+}

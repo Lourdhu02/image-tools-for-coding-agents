@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "grid",
+  "ok": true,
+  "result": {
+    "source": {
+      "path": "<tmp>/before.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "orientation_applied": false
+    },
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 200
+    },
+    "step": 50,
+    "x_lines": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ],
+    "y_lines": [
+      0,
+      50,
+      100,
+      150
+    ],
+    "output": {
+      "path": "<tmp>/grid.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "bytes": "<bytes>"
+    }
+  },
+  "warnings": []
+}

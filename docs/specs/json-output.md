@@ -122,5 +122,5 @@ Exit code 1 is reserved for `diff --exit-code` when images differ; that is a suc
 ## Schema files
 
 - One JSON Schema file per command for the full envelope, written in JSON Schema 2020-12, the default dialect in the MCP specification [V] (https://modelcontextprotocol.io/specification/latest/server/tools).
-- Shipped inside the package in the `schemas` folder ([src/peekpx/schemas/README.md](../../src/peekpx/schemas/README.md)) and reused as MCP `outputSchema`.
+- Shipped inside the package in the `schemas` folder (`src/peekpx/schemas/README.md`) and reused as MCP `outputSchema`.
 - Every JSON snapshot test validates against its schema ([TESTING.md](../TESTING.md#json-snapshot-tests)).

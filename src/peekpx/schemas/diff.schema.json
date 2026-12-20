@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/diff.schema.json",
+  "title": "peekpx diff output",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "enum": [
+        "diff",
+        null
+      ]
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "before",
+        "after",
+        "identical",
+        "changed_pixels",
+        "changed_ratio",
+        "settings",
+        "regions",
+        "regions_truncated"
+      ],
+      "properties": {
+        "before": {
+          "$ref": "common.schema.json#/$defs/image_reference"
+        },
+        "after": {
+          "$ref": "common.schema.json#/$defs/image_reference"
+        },
+        "identical": {
+          "type": "boolean"
+        },
+        "changed_pixels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "settings": {
+          "type": "object",
+          "required": [
+            "threshold",
+            "cell",
+            "merge_gap",
+            "min_pixels",
+            "max_regions",
+            "ignore"
+          ],
+          "properties": {
+            "threshold": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "cell": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "merge_gap": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "min_pixels": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_regions": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ignore": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/region"
+              }
+            }
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "region",
+              "changed_pixels",
+              "density",
+              "max_delta"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "region": {
+                "$ref": "common.schema.json#/$defs/region"
+              },
+              "changed_pixels": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "density": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "max_delta": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            }
+          }
+        },
+        "regions_truncated": {
+          "type": "boolean"
+        },
+        "output": {
+          "$ref": "common.schema.json#/$defs/output_file"
+        }
+      }
+    }
+  }
+}

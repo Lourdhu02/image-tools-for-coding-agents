@@ -1,0 +1,107 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "tile",
+  "ok": true,
+  "result": {
+    "source": {
+      "path": "<tmp>/before.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "orientation_applied": false
+    },
+    "tile_size": 128,
+    "overlap": 16,
+    "columns": 3,
+    "rows": 2,
+    "out_dir": "<tmp>/tiles",
+    "tiles": [
+      {
+        "index": 0,
+        "row": 0,
+        "column": 0,
+        "region": {
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        "path": "<tmp>/tiles/tile-r0-c0.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "index": 1,
+        "row": 0,
+        "column": 1,
+        "region": {
+          "x": 112,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        },
+        "path": "<tmp>/tiles/tile-r0-c1.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "index": 2,
+        "row": 0,
+        "column": 2,
+        "region": {
+          "x": 224,
+          "y": 0,
+          "width": 96,
+          "height": 128
+        },
+        "path": "<tmp>/tiles/tile-r0-c2.png",
+        "width": 96,
+        "height": 128
+      },
+      {
+        "index": 3,
+        "row": 1,
+        "column": 0,
+        "region": {
+          "x": 0,
+          "y": 112,
+          "width": 128,
+          "height": 88
+        },
+        "path": "<tmp>/tiles/tile-r1-c0.png",
+        "width": 128,
+        "height": 88
+      },
+      {
+        "index": 4,
+        "row": 1,
+        "column": 1,
+        "region": {
+          "x": 112,
+          "y": 112,
+          "width": 128,
+          "height": 88
+        },
+        "path": "<tmp>/tiles/tile-r1-c1.png",
+        "width": 128,
+        "height": 88
+      },
+      {
+        "index": 5,
+        "row": 1,
+        "column": 2,
+        "region": {
+          "x": 224,
+          "y": 112,
+          "width": 96,
+          "height": 88
+        },
+        "path": "<tmp>/tiles/tile-r1-c2.png",
+        "width": 96,
+        "height": 88
+      }
+    ]
+  },
+  "warnings": []
+}

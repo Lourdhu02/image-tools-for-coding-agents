@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/grid.schema.json",
+  "title": "peekpx grid output",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "enum": [
+        "grid",
+        null
+      ]
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "source",
+        "region",
+        "step",
+        "x_lines",
+        "y_lines",
+        "output"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "common.schema.json#/$defs/image_reference"
+        },
+        "region": {
+          "$ref": "common.schema.json#/$defs/region"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "x_lines": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "y_lines": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "output": {
+          "$ref": "common.schema.json#/$defs/output_file"
+        }
+      }
+    }
+  }
+}

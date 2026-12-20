@@ -1,0 +1,71 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "contact-sheet",
+  "ok": true,
+  "result": {
+    "output": {
+      "path": "<tmp>/sheet.png",
+      "format": "PNG",
+      "width": 304,
+      "height": 344,
+      "bytes": "<bytes>"
+    },
+    "columns": 2,
+    "rows": 2,
+    "cells": [
+      {
+        "index": 1,
+        "source": {
+          "path": "<tmp>/before.png",
+          "format": "PNG",
+          "width": 320,
+          "height": 200,
+          "orientation_applied": false
+        },
+        "cell_region": {
+          "x": 16,
+          "y": 60,
+          "width": 128,
+          "height": 80
+        },
+        "scale": 0.4
+      },
+      {
+        "index": 2,
+        "source": {
+          "path": "<tmp>/after.png",
+          "format": "PNG",
+          "width": 320,
+          "height": 200,
+          "orientation_applied": false
+        },
+        "cell_region": {
+          "x": 160,
+          "y": 60,
+          "width": 128,
+          "height": 80
+        },
+        "scale": 0.4
+      },
+      {
+        "index": 3,
+        "source": {
+          "path": "<tmp>/square.png",
+          "format": "PNG",
+          "width": 64,
+          "height": 64,
+          "orientation_applied": false
+        },
+        "cell_region": {
+          "x": 48,
+          "y": 232,
+          "width": 64,
+          "height": 64
+        },
+        "scale": 1.0
+      }
+    ]
+  },
+  "warnings": []
+}

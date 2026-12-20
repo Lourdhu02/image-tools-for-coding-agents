@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/common.schema.json",
+  "title": "peekpx shared definitions",
+  "$defs": {
+    "image_reference": {
+      "type": "object",
+      "required": [
+        "path",
+        "format",
+        "width",
+        "height",
+        "orientation_applied"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orientation_applied": {
+          "type": "boolean"
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "output_file": {
+      "type": "object",
+      "required": [
+        "path",
+        "format",
+        "width",
+        "height",
+        "bytes"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "PNG",
+            "WEBP",
+            "JPEG"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fit_check": {
+      "type": "object",
+      "required": [
+        "profile",
+        "fits",
+        "resized_width",
+        "resized_height",
+        "scale",
+        "estimated_tokens"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "fits": {
+          "type": "boolean"
+        },
+        "resized_width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "resized_height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scale": {
+          "type": "number"
+        },
+        "estimated_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "usage_error",
+            "invalid_region",
+            "region_out_of_bounds",
+            "file_not_found",
+            "unsupported_format",
+            "decode_failed",
+            "size_mismatch",
+            "pixel_limit_exceeded",
+            "memory_limit_exceeded",
+            "format_dimension_limit",
+            "too_many_outputs",
+            "output_exists",
+            "output_not_writable",
+            "path_escape",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "warning": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "tool_version",
+        "command",
+        "ok",
+        "warnings"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1"
+        },
+        "tool_version": {
+          "type": "string"
+        },
+        "command": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "result": {
+          "type": "object"
+        },
+        "error": {
+          "$ref": "#/$defs/error"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "ok": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "result"
+        ],
+        "not": {
+          "required": [
+            "error"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "error"
+        ],
+        "not": {
+          "required": [
+            "result"
+          ]
+        }
+      }
+    }
+  }
+}

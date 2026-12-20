@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "diff",
+  "ok": false,
+  "error": {
+    "code": "size_mismatch",
+    "message": "images differ in size: before is 320 x 200, after is 10 x 10",
+    "details": {
+      "before": {
+        "width": 320,
+        "height": 200
+      },
+      "after": {
+        "width": 10,
+        "height": 10
+      }
+    }
+  },
+  "warnings": []
+}

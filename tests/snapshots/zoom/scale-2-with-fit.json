@@ -1,0 +1,39 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "zoom",
+  "ok": true,
+  "result": {
+    "source": {
+      "path": "<tmp>/before.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "orientation_applied": false
+    },
+    "region": {
+      "x": 10,
+      "y": 10,
+      "width": 140,
+      "height": 50
+    },
+    "clipped": false,
+    "scale": 2,
+    "output": {
+      "path": "<tmp>/crop.png",
+      "format": "PNG",
+      "width": 280,
+      "height": 100,
+      "bytes": "<bytes>"
+    },
+    "fit": {
+      "profile": "anthropic-standard",
+      "fits": true,
+      "resized_width": 280,
+      "resized_height": 100,
+      "scale": 1.0,
+      "estimated_tokens": 40
+    }
+  },
+  "warnings": []
+}

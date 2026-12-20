@@ -5,7 +5,7 @@
 ## What goes here
 
 - A stdio MCP server, installed only with the `peekpx[mcp]` extra.
-- One tool per command, `peekpx_<command>`, with `inputSchema` built from the CLI options and `outputSchema` from [schemas/](../schemas/README.md).
+- One tool per command, `peekpx_<command>`, with `inputSchema` built from the CLI options and `outputSchema` from `schemas/`.
 - Allowed-directory checks for every path.
 - `resource_link` results for written files; inline images only on request and within budget.
 

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/convert.schema.json",
+  "title": "peekpx convert output",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "enum": [
+        "convert",
+        null
+      ]
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "source",
+        "output",
+        "resized",
+        "metadata_stripped"
+      ],
+      "properties": {
+        "source": {
+          "allOf": [
+            {
+              "$ref": "common.schema.json#/$defs/image_reference"
+            },
+            {
+              "type": "object",
+              "required": [
+                "file_bytes"
+              ],
+              "properties": {
+                "file_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "output": {
+          "$ref": "common.schema.json#/$defs/output_file"
+        },
+        "resized": {
+          "type": "boolean"
+        },
+        "metadata_stripped": {
+          "type": "boolean"
+        },
+        "fit": {
+          "$ref": "common.schema.json#/$defs/fit_check"
+        }
+      }
+    }
+  }
+}

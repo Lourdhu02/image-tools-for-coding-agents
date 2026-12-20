@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "convert",
+  "ok": true,
+  "result": {
+    "source": {
+      "path": "<tmp>/before.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "orientation_applied": false,
+      "file_bytes": "<bytes>"
+    },
+    "output": {
+      "path": "<tmp>/small.webp",
+      "format": "WEBP",
+      "width": 160,
+      "height": 100,
+      "bytes": "<bytes>"
+    },
+    "resized": true,
+    "metadata_stripped": true
+  },
+  "warnings": []
+}

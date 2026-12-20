@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "zoom",
+  "ok": false,
+  "error": {
+    "code": "region_out_of_bounds",
+    "message": "region 300,10,40,10 extends past the 320 x 200 image",
+    "details": {
+      "region": {
+        "x": 300,
+        "y": 10,
+        "width": 40,
+        "height": 10
+      },
+      "image": {
+        "width": 320,
+        "height": 200
+      }
+    }
+  },
+  "warnings": []
+}

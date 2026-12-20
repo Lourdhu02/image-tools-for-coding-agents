@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "blur",
+  "ok": true,
+  "result": {
+    "source": {
+      "path": "<tmp>/before.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "orientation_applied": false
+    },
+    "regions": [
+      {
+        "x": 20,
+        "y": 80,
+        "width": 281,
+        "height": 11
+      }
+    ],
+    "method": "fill",
+    "output": {
+      "path": "<tmp>/safe.png",
+      "format": "PNG",
+      "width": 320,
+      "height": 200,
+      "bytes": "<bytes>"
+    },
+    "metadata_stripped": true
+  },
+  "warnings": []
+}

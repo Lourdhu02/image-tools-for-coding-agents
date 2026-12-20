@@ -1,0 +1,87 @@
+{
+  "schema_version": "1",
+  "tool_version": "<version>",
+  "command": "inspect",
+  "ok": true,
+  "result": {
+    "image": {
+      "path": "<tmp>/plain-1920x1080.png",
+      "format": "PNG",
+      "width": 1920,
+      "height": 1080,
+      "orientation_applied": false
+    },
+    "stored_width": 1920,
+    "stored_height": 1080,
+    "exif_orientation": null,
+    "mode": "RGB",
+    "has_alpha": false,
+    "bit_depth": 8,
+    "frames": 1,
+    "animated": false,
+    "file_bytes": "<bytes>",
+    "dpi": null,
+    "icc_profile": {
+      "present": false,
+      "description": null
+    },
+    "metadata": {
+      "has_gps": false,
+      "has_exif": false,
+      "camera": null,
+      "software": null,
+      "text_chunks": 0
+    },
+    "agent_view": [
+      {
+        "profile": "anthropic-standard",
+        "fits": false,
+        "resized_width": 1456,
+        "resized_height": 819,
+        "scale": 0.7583,
+        "estimated_tokens": 1560
+      },
+      {
+        "profile": "anthropic-high",
+        "fits": true,
+        "resized_width": 1920,
+        "resized_height": 1080,
+        "scale": 1.0,
+        "estimated_tokens": 2691
+      },
+      {
+        "profile": "openai-high",
+        "fits": true,
+        "resized_width": 1920,
+        "resized_height": 1080,
+        "scale": 1.0,
+        "estimated_tokens": 2040
+      },
+      {
+        "profile": "openai-original",
+        "fits": true,
+        "resized_width": 1920,
+        "resized_height": 1080,
+        "scale": 1.0,
+        "estimated_tokens": 2040
+      },
+      {
+        "profile": "gemini",
+        "fits": false,
+        "resized_width": 1920,
+        "resized_height": 1080,
+        "scale": 1.0,
+        "estimated_tokens": 1548
+      },
+      {
+        "profile": "opencode-default",
+        "fits": true,
+        "resized_width": 1920,
+        "resized_height": 1080,
+        "scale": 1.0,
+        "estimated_tokens": null
+      }
+    ]
+  },
+  "warnings": []
+}

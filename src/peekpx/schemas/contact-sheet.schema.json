@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/contact-sheet.schema.json",
+  "title": "peekpx contact-sheet output",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "enum": [
+        "contact-sheet",
+        null
+      ]
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "output",
+        "columns",
+        "rows",
+        "cells"
+      ],
+      "properties": {
+        "output": {
+          "$ref": "common.schema.json#/$defs/output_file"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "source",
+              "cell_region",
+              "scale"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source": {
+                "$ref": "common.schema.json#/$defs/image_reference"
+              },
+              "cell_region": {
+                "$ref": "common.schema.json#/$defs/region"
+              },
+              "scale": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "fit": {
+          "$ref": "common.schema.json#/$defs/fit_check"
+        }
+      }
+    }
+  }
+}

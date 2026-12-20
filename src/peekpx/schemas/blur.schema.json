@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/blur.schema.json",
+  "title": "peekpx blur output",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "enum": [
+        "blur",
+        null
+      ]
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "source",
+        "regions",
+        "method",
+        "output",
+        "metadata_stripped"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "common.schema.json#/$defs/image_reference"
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/region"
+          }
+        },
+        "method": {
+          "enum": [
+            "fill",
+            "pixelate",
+            "gaussian"
+          ]
+        },
+        "output": {
+          "$ref": "common.schema.json#/$defs/output_file"
+        },
+        "metadata_stripped": {
+          "const": true
+        }
+      }
+    }
+  }
+}

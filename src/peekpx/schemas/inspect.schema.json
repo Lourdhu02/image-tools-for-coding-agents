@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lourdhu02/image-tools-for-coding-agents/main/src/peekpx/schemas/inspect.schema.json",
+  "title": "peekpx inspect output",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "command": {
+      "enum": [
+        "inspect",
+        null
+      ]
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": [
+        "image",
+        "stored_width",
+        "stored_height",
+        "exif_orientation",
+        "mode",
+        "has_alpha",
+        "bit_depth",
+        "frames",
+        "animated",
+        "file_bytes",
+        "dpi",
+        "icc_profile",
+        "metadata",
+        "agent_view"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "common.schema.json#/$defs/image_reference"
+        },
+        "stored_width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stored_height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exif_orientation": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 8
+        },
+        "mode": {
+          "type": "string"
+        },
+        "has_alpha": {
+          "type": "boolean"
+        },
+        "bit_depth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "animated": {
+          "type": "boolean"
+        },
+        "file_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dpi": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "icc_profile": {
+          "type": "object",
+          "required": [
+            "present",
+            "description"
+          ],
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "metadata": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "has_gps",
+            "has_exif",
+            "camera",
+            "software",
+            "text_chunks"
+          ],
+          "properties": {
+            "has_gps": {
+              "type": "boolean"
+            },
+            "has_exif": {
+              "type": "boolean"
+            },
+            "camera": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "software": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "text_chunks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "exif": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "text": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "agent_view": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/fit_check"
+          }
+        }
+      }
+    }
+  }
+}
