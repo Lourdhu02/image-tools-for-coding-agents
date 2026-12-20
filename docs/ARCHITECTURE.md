@@ -63,7 +63,7 @@ A later addition for hosts that prefer MCP tools to shell commands. Each tool ma
 | `src/peekpx/cli/` | Entry point, options, JSON printing, exit codes | [CLI-CONTRACT.md](CLI-CONTRACT.md) | [0003](adr/0003-json-output-is-the-public-contract.md) |
 | [src/peekpx/mcp_server/](../src/peekpx/mcp_server/README.md) | Optional MCP server | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
 | `src/peekpx/schemas/` | JSON Schema per command | [json-output.md](specs/json-output.md#schema-files) | [0003](adr/0003-json-output-is-the-public-contract.md) |
-| [skill/](../skill/README.md) | Skill folder and plugin manifests | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md), [0009](adr/0009-package-and-command-name.md) |
+| `skill/` | Skill folder and plugin manifests | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md), [0009](adr/0009-package-and-command-name.md) |
 | `tests/` | Unit, golden, snapshot, integration and hostile tests; fixtures | [TESTING.md](TESTING.md) | - |
 | [examples/](../examples/README.md) | Worked examples for the README cases | [functional-spec.md](specs/functional-spec.md) | - |
 | [scripts/](../scripts/README.md) | Fixture generation, skill reference generation, benchmarks | - | - |

@@ -6,7 +6,7 @@
 
 ### Folder
 
-The skill lives in the repository at `skill/skills/peekpx/` ([skill/README.md](../../skill/README.md)).
+The skill lives in the repository at `skill/skills/peekpx/` ([SKILL.md](../../skill/skills/peekpx/SKILL.md)).
 
 | Path | Content |
 |---|---|
@@ -50,7 +50,7 @@ The plugin root is `skill/`, holding `skills/peekpx/`.
 
 Plugin names must not start with `claude-` or `anthropic-` [V]; `peekpx` is fine.
 
-These are JSON files and are added with the first release, not now.
+The two plugin manifests in `skill/` exist. The two marketplace files at the repository root are not added yet.
 
 ## Install paths to document
 

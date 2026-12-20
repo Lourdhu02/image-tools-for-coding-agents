@@ -12,7 +12,7 @@ What it contains:
 
 - `SKILL.md` in the open Agent Skills format: `name` and `description` frontmatter, `name` matching its folder, lowercase, under 64 characters; `description` under 1,024 characters [V] (https://agentskills.io/specification). Anthropic also forbids the words "claude" and "anthropic" in `name` [V] (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
 - The body: when to use each command, worked examples, how to read the JSON, and the coordinate conventions from [CLI-CONTRACT.md](CLI-CONTRACT.md#coordinate-conventions). Under 500 lines, with detail in `references/` [V].
-- One plugin folder, [skill/](../skill/README.md), holding `skills/peekpx/SKILL.md` and two manifests:
+- One plugin folder, `skill/`, holding `skills/peekpx/SKILL.md` and two manifests:
   - `.claude-plugin/plugin.json` for Claude Code, where only `name` is required [V] (https://code.claude.com/docs/en/plugins-reference);
   - a root `plugin.json` in the Agent Plugins format, which Codex now prefers; `.codex-plugin/plugin.json` is only a fallback [V] (https://developers.openai.com/codex/plugins/build/).
 - Marketplace files at the repository root: `.claude-plugin/marketplace.json` (Claude Code, also read by Codex) and `.agents/plugins/marketplace.json` (Codex) [V].

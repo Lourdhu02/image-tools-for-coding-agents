@@ -599,3 +599,14 @@ def build_parser() -> JsonArgumentParser:
         )
         spec.configure(subparser)
     return parser
+
+
+def option_names(command: str) -> set[str]:
+    parser = JsonArgumentParser(prog=f"peekpx {command}")
+    COMMANDS[command].configure(parser)
+    return {
+        option
+        for action in parser._actions
+        for option in action.option_strings
+        if option not in ("-h", "--help")
+    }

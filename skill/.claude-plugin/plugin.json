@@ -1,0 +1,13 @@
+{
+  "name": "peekpx",
+  "version": "0.1.0",
+  "description": "Inspect, crop, tile, grid and compare images at native resolution with the peekpx command, with JSON output.",
+  "author": {
+    "name": "Lourdhu02",
+    "url": "https://github.com/Lourdhu02"
+  },
+  "homepage": "https://github.com/Lourdhu02/image-tools-for-coding-agents",
+  "repository": "https://github.com/Lourdhu02/image-tools-for-coding-agents",
+  "license": "MIT",
+  "keywords": ["image", "screenshot", "crop", "tile", "diff"]
+}
