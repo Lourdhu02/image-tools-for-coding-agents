@@ -6,11 +6,12 @@ from dataclasses import dataclass
 from typing import NoReturn
 
 from peekpx import __version__
-from peekpx.commands import annotate, contact_sheet, diff, grid, inspect, tile, zoom
+from peekpx.commands import annotate, blur, contact_sheet, diff, grid, inspect, tile, zoom
 from peekpx.core.errors import CommandOutcome, ErrorCode, PeekpxError
 from peekpx.core.loading import DEFAULT_MAX_PIXELS
 from peekpx.core.regions import parse_region
 from peekpx.render.colours import AUTO
+from peekpx.render.redact import METHODS
 from peekpx.tiling.fit_profiles import PROFILE_NAMES
 
 
@@ -388,6 +389,54 @@ def execute_annotate(arguments: argparse.Namespace) -> CommandOutcome:
     )
 
 
+def configure_blur(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("image", help="image file")
+    parser.add_argument(
+        "--region",
+        type=parse_region,
+        action="append",
+        required=True,
+        metavar="X,Y,W,H",
+        help="area to hide, repeatable",
+    )
+    parser.add_argument(
+        "--out", required=True, metavar="PATH", help="output file, .png, .webp or .jpg"
+    )
+    parser.add_argument(
+        "--method",
+        choices=METHODS,
+        default="fill",
+        help="fill (solid box, default), pixelate or gaussian",
+    )
+    parser.add_argument(
+        "--strength",
+        type=int,
+        default=blur.DEFAULT_STRENGTH,
+        metavar="N",
+        help=f"pixelate block size or gaussian radius (default {blur.DEFAULT_STRENGTH})",
+    )
+    parser.add_argument(
+        "--clip", action="store_true", help="clip regions at the edge instead of failing"
+    )
+    add_shared_options(parser)
+
+
+def execute_blur(arguments: argparse.Namespace) -> CommandOutcome:
+    return blur.run(
+        blur.BlurOptions(
+            image=arguments.image,
+            out=arguments.out,
+            regions=arguments.region,
+            method=arguments.method,
+            strength=arguments.strength,
+            clip=arguments.clip,
+            force=arguments.force,
+            max_pixels=arguments.max_pixels,
+            orient=not arguments.no_orient,
+        )
+    )
+
+
 COMMAND_SPECS: tuple[CommandSpec, ...] = (
     CommandSpec(
         "inspect",
@@ -437,6 +486,13 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         'peekpx annotate screenshot.png --box "1200,340,200,80:Save button" --out marked.png',
         configure_annotate,
         execute_annotate,
+    ),
+    CommandSpec(
+        "blur",
+        "hide regions of an image with a solid fill, pixelation or blur",
+        "peekpx blur screenshot.png --region 40,600,300,24 --out safe.png",
+        configure_blur,
+        execute_blur,
     ),
 )
 COMMANDS = {spec.name: spec for spec in COMMAND_SPECS}
