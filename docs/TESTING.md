@@ -2,7 +2,7 @@
 
 **Status: Planned.** There are no tests yet because there is no code. This is the approach the first tests will follow.
 
-Run everything with `uv run pytest`. Test folders and their naming rules are in [tests/README.md](../tests/README.md). CI runs the suite on Linux, macOS and Windows with Python 3.11 to 3.13 ([PLATFORMS.md](PLATFORMS.md)).
+Run everything with `uv run pytest`. Test folders and their naming rules are in `tests/README.md`. CI runs the suite on Linux, macOS and Windows with Python 3.11 to 3.13 ([PLATFORMS.md](PLATFORMS.md)).
 
 ## Kinds of test
 

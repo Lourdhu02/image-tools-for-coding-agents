@@ -6,7 +6,7 @@
 
 Maintainer and contributor helpers that are not part of the package:
 
-- generating synthetic fixtures and hostile files for [tests/fixtures/](../tests/fixtures/README.md) and [tests/hostile/](../tests/hostile/README.md);
+- generating synthetic fixtures and hostile files for [tests/fixtures/](../tests/fixtures/README.md) and `tests/hostile/`;
 - generating the skill's `references/` files from the command specs and schemas;
 - the diff benchmark that [ADR 0006](../docs/adr/0006-diff-method.md) asks for;
 - checking the fit-profile numbers against the [research](../docs/research/technical-agent-image-limits.md) before a release.
