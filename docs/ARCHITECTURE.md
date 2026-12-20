@@ -1,6 +1,6 @@
 # Architecture
 
-**Status: Proposed.** Nothing here is built yet. Decisions that are settled or proposed link to their ADR. Updated after the [research of 18 December 2026](research/README.md).
+**Status: Implemented, not released.** The unreleased 0.1.0 code follows this document, except the MCP server, which is after v0.1. Decisions link to their ADR. Updated after the [research of 18 December 2026](research/README.md) and the first implementation on 20 December 2026.
 
 ## Goal
 
@@ -21,7 +21,7 @@ Let a coding agent look at an image at native resolution and get back facts it c
               │
    core · diff · tiling · render
               │
-        Pillow (ADR 0007, proposed)
+        Pillow (ADR 0007)
 ```
 
 ### Core library
@@ -55,31 +55,31 @@ A later addition for hosts that prefer MCP tools to shell commands. Each tool ma
 
 | Folder | Module role | Spec it implements | ADR |
 |---|---|---|---|
-| `src/peekpx/core/` | Loading, limits, orientation, regions, envelope, errors, safe output paths | [json-output.md](specs/json-output.md) | [0003](adr/0003-json-output-is-the-public-contract.md), [0007](adr/0007-dependency-policy.md) |
-| `src/peekpx/commands/` | One module per command | [specs/commands/](specs/README.md#commands) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
-| `src/peekpx/diff/` | Difference mask, cells, regions | [diff.md](specs/commands/diff.md) | [0006](adr/0006-diff-method.md) |
-| `src/peekpx/tiling/` | Tile, grid and sheet layout; fit profiles | [tile.md](specs/commands/tile.md), [fit-profiles.md](specs/fit-profiles.md) | - |
-| `src/peekpx/render/` | Grid overlay, marks, contact sheet, hiding regions, diff image, fonts | [grid.md](specs/commands/grid.md), [annotate.md](specs/commands/annotate.md), [blur.md](specs/commands/blur.md) | - |
-| `src/peekpx/cli/` | Entry point, options, JSON printing, exit codes | [CLI-CONTRACT.md](CLI-CONTRACT.md) | [0003](adr/0003-json-output-is-the-public-contract.md) |
+| `src/peekpx/core/` | `loading` (format list, pixel limits, orientation), `regions`, `envelope`, `errors` (error and warning codes), `outputs` (safe paths, atomic writes), `metadata`, `memory` | [json-output.md](specs/json-output.md) | [0003](adr/0003-json-output-is-the-public-contract.md), [0007](adr/0007-dependency-policy.md) |
+| `src/peekpx/commands/` | One module per command, each with an options dataclass and a `run` function | [specs/commands/](specs/README.md#commands) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
+| `src/peekpx/diff/` | `mask` (threshold, ignored areas), `cells` (cell grid, union-find), `regions` (exact boxes, counts, selection) | [diff.md](specs/commands/diff.md) | [0006](adr/0006-diff-method.md) |
+| `src/peekpx/tiling/` | `tiles`, `grid_layout`, `sheet_layout`, `fit_profiles` | [tile.md](specs/commands/tile.md), [fit-profiles.md](specs/fit-profiles.md) | - |
+| `src/peekpx/render/` | `grid_overlay`, `marks`, `contact_sheet`, `redact`, `diff_image`, `fonts`, `colours` | [grid.md](specs/commands/grid.md), [annotate.md](specs/commands/annotate.md), [blur.md](specs/commands/blur.md) | - |
+| `src/peekpx/cli/` | `main` (entry point, exit codes), `options` (argument parsing), `output` (JSON printing) | [CLI-CONTRACT.md](CLI-CONTRACT.md) | [0003](adr/0003-json-output-is-the-public-contract.md) |
 | [src/peekpx/mcp_server/](../src/peekpx/mcp_server/README.md) | Optional MCP server | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
-| `src/peekpx/schemas/` | JSON Schema per command | [json-output.md](specs/json-output.md#schema-files) | [0003](adr/0003-json-output-is-the-public-contract.md) |
-| `skill/` | Skill folder and plugin manifests | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md), [0009](adr/0009-package-and-command-name.md) |
-| `tests/` | Unit, golden, snapshot, integration and hostile tests; fixtures | [TESTING.md](TESTING.md) | - |
+| `src/peekpx/schemas/` | `common.schema.json` and one `<command>.schema.json` per command, with a loader | [json-output.md](specs/json-output.md#schema-files) | [0003](adr/0003-json-output-is-the-public-contract.md) |
+| [skill/](../skill/skills/peekpx/SKILL.md) | `skills/peekpx/SKILL.md`, its `references/`, `plugin.json` and `.claude-plugin/plugin.json` | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md), [0009](adr/0009-package-and-command-name.md) |
+| `tests/` | `unit/`, `golden/`, `snapshots/`, `integration/`, `hostile/`; images are generated in each test | [TESTING.md](TESTING.md) | - |
 | [examples/](../examples/README.md) | Worked examples for the README cases | [functional-spec.md](specs/functional-spec.md) | - |
 | [scripts/](../scripts/README.md) | Fixture generation, skill reference generation, benchmarks | - | - |
 
-Imports flow one way: `cli` and `mcp_server` call `commands`; `commands` calls `core`, `diff`, `tiling` and `render`; those never import upwards. Only `core` opens image files.
+Imports flow one way: `cli` and `mcp_server` call `commands`; `commands` calls `core`, `diff`, `tiling` and `render`; those never import upwards. Only `core` opens image files, and only `cli` prints.
 
 ## Principles
 
 - **Local only.** No network calls, accounts or API keys ([ADR 0002](adr/0002-local-only-processing.md)).
 - **CLI first.** The skill and the MCP server are thin layers over the same commands, so there is one implementation to test ([ADR 0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md)).
-- **One dependency.** Pillow only at runtime ([ADR 0007](adr/0007-dependency-policy.md), proposed).
+- **One dependency.** Pillow only at runtime ([ADR 0007](adr/0007-dependency-policy.md)).
 - **Explicit units.** Every coordinate and size in JSON is in pixels of a named image, and every region says which image it refers to.
 - **Fit the host.** Outputs meant for the agent's eyes are sized so the host will not shrink them again, and the JSON says whether they fit ([fit profiles](specs/fit-profiles.md)).
 - **No surprises on disk.** Commands write only where told to and do not overwrite by default.
 
-## Settled by research, pending acceptance
+## Settled decisions
 
 - **Dependencies:** Pillow 13.0 or later and nothing else ([ADR 0007](adr/0007-dependency-policy.md)).
 - **Diff method:** threshold, cells, union-find ([ADR 0006](adr/0006-diff-method.md)).
@@ -88,8 +88,18 @@ Imports flow one way: `cli` and `mcp_server` call `commands`; `commands` calls `
 - **EXIF orientation:** coordinates refer to the oriented image by default; `--no-orient` switches to stored pixels ([json-output.md](specs/json-output.md#shared-options)).
 - **MCP server:** calls the command modules directly, not the CLI as a subprocess ([mcp_server](../src/peekpx/mcp_server/README.md)).
 
+## Decisions made in the 0.1.0 code
+
+- **Loading.** The file is opened with Pillow's own size check turned off, then every frame's size is checked against `--max-pixels` before any pixel is decoded. A file Pillow cannot identify is `decode_failed` if it starts with the signature of an accepted format, and `unsupported_format` otherwise.
+- **Memory budget.** Half of the physical memory, read with `os.sysconf` or `GlobalMemoryStatusEx`, or 4 GiB when it cannot be read. Each command estimates 4 bytes per pixel for every copy it needs and fails with `memory_limit_exceeded` before decoding.
+- **`inspect` never decodes pixels.** For PNG it reads EXIF only from an `eXIf` chunk before the image data.
+- **Writing.** Outputs are written to a temporary file in the target directory and moved into place, so a failed run leaves no partial file. Metadata is removed unless `convert --keep-metadata` is given.
+- **Fonts.** Labels use the font built into Pillow, so no font file is shipped and labels look the same on every platform.
+- **`diff`.** Exit code 0 unless `--exit-code` is given. Ignore areas past the image edge are clipped, not refused. `--cell` is limited to 256 so a single changed pixel always survives the two reduction passes.
+- **Index bases.** Tile `index`, `row` and `column` start at 0, like file names. Diff region `id` and contact sheet `index` start at 1, matching the numbers drawn on the images.
+
 ## Open questions
 
 - **Large images.** v0.1 decodes whole images, so a 900-megapixel RGB image needs about 3.6 GB [I]. Streaming tiles from tiled TIFF or reduced-scale JPEG, or an optional pyvips extra, is after v0.1 ([technical-image-safety.md](research/technical-image-safety.md#large-image-behaviour)).
-- **Diff speed.** Pure Python grouping must be benchmarked on large pairs; numpy is the fallback ([ADR 0006](adr/0006-diff-method.md)).
-- **Memory budget.** How to choose and detect it without extra dependencies.
+- **Diff speed.** On one Windows laptop, a 3840 x 2160 pair with every cell changed took about 2.5 seconds including the diff image, and a pair with 300 small changes under one second. The benchmark on all three systems and on a 100-megapixel pair is still to do; numpy is the fallback ([ADR 0006](adr/0006-diff-method.md)).
+- **Memory budget.** Whether half of physical memory is the right default, and whether to expose it as an option.

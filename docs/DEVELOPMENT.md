@@ -1,6 +1,6 @@
 # Development workflow
 
-The project has no code yet. Commands in this guide apply once `pyproject.toml` and `uv.lock` exist; until then CI skips every Python job.
+The commands in this guide are the ones CI runs ([.github/workflows/ci.yml](../.github/workflows/ci.yml)).
 
 ## Project rules
 
@@ -26,7 +26,7 @@ Install uv, then from the repository root:
 
 ```sh
 uv sync              # create .venv and install the project with dev dependencies
-uv run peekpx --help # run the CLI from the working tree (proposed name, ADR 0009)
+uv run peekpx --help # run the CLI from the working tree
 ```
 
 `uv.lock` is committed. Change dependencies with `uv add` or `uv remove`, never by editing the lock file by hand.
@@ -42,7 +42,14 @@ uv run mypy
 uv run pytest
 ```
 
-`uv run ruff format .` and `uv run ruff check --fix .` apply fixes. CI also checks relative links in Markdown with lychee; see [.github/workflows/docs.yml](../.github/workflows/docs.yml).
+`uv run ruff format .` and `uv run ruff check --fix .` apply fixes. mypy checks `src` and `tests` in strict mode, as set in `pyproject.toml`.
+
+The tests generate their images in a temporary directory; they need no fixtures, network or real screenshots. After an intended change to JSON output, rewrite the snapshots and review the diff before committing:
+
+```sh
+PEEKPX_UPDATE_SNAPSHOTS=1 uv run pytest tests/snapshots
+git diff tests/snapshots
+``` CI also checks relative links in Markdown with lychee; see [.github/workflows/docs.yml](../.github/workflows/docs.yml).
 
 ## Branches and parallel work
 
@@ -99,7 +106,7 @@ A change should have a clear problem, a focused diff, relevant tests and updated
 
 ### Repository settings for `main`
 
-When the repository is on GitHub, configure a ruleset for `main`: require a pull request, squash merge only, no force pushes, no deletion. Require the `detect` check from the CI workflow and the `links` check from the Docs workflow now. GitHub treats a skipped job as passing, so the lint and test jobs can be made required as well; they will start running once `pyproject.toml` exists. A solo maintainer cannot get a second reviewer, so self-review the diff in the pull request before merging. Restrict who can push `v*` tags.
+When the repository is on GitHub, configure a ruleset for `main`: require a pull request, squash merge only, no force pushes, no deletion. Require the `detect` check from the CI workflow and the `links` check from the Docs workflow now. Require the lint and test jobs as well; they run on every push now that `pyproject.toml` exists. A solo maintainer cannot get a second reviewer, so self-review the diff in the pull request before merging. Restrict who can push `v*` tags.
 
 ## Backports and conflicts
 

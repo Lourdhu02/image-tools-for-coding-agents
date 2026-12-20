@@ -1,6 +1,6 @@
 # Agent integrations
 
-**Status: Planned.** None of these exist yet. Formats checked on 18 December 2026 in [technical-mcp-and-skills.md](research/technical-mcp-and-skills.md); the detailed surface is in [specs/skill-and-mcp.md](specs/skill-and-mcp.md).
+**Status: Partly implemented.** The skill file and the two plugin manifests exist in [skill/](../skill/skills/peekpx/SKILL.md); the marketplace files and the MCP server do not. Formats checked on 18 December 2026 in [technical-mcp-and-skills.md](research/technical-mcp-and-skills.md); the detailed surface is in [specs/skill-and-mcp.md](specs/skill-and-mcp.md).
 
 The CLI is the product. The skill file and the MCP server are thin layers that tell an agent how to use it ([ADR 0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md)). They contain no image logic of their own.
 

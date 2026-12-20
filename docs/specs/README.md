@@ -1,6 +1,6 @@
 # Specifications for v0.1
 
-**Status: Draft.** Nothing here is implemented. These specs turn [PLAN.md](../../PLAN.md), the [CLI contract](../CLI-CONTRACT.md) and the [research](../research/README.md) into detail that tests can be written against. Comments are welcome in an issue or in the Ideas discussion category.
+**Status: Draft.** The unreleased 0.1.0 code implements these specs; they stay Draft until they are agreed. These specs turn [PLAN.md](../../PLAN.md), the [CLI contract](../CLI-CONTRACT.md) and the [research](../research/README.md) into detail that tests can be written against. Comments are welcome in an issue or in the Ideas discussion category.
 
 `peekpx` is the proposed package and command name ([ADR 0009](../adr/0009-package-and-command-name.md), Proposed). If the name changes, these files change with it.
 

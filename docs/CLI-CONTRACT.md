@@ -1,8 +1,8 @@
 # CLI contract
 
-**Status: Planned.** Nothing here is implemented. This is the proposal to agree in milestone 0, before code. Comments are welcome in an issue or in the Ideas discussion category.
+**Status: Implemented, not released.** The unreleased 0.1.0 code follows this contract. It can still change before v0.1.0 ships. Comments are welcome in an issue or in the Ideas discussion category.
 
-The proposed command name is `peekpx` ([ADR 0009](adr/0009-package-and-command-name.md), Proposed). Once v0.1.0 ships, this document describes a public interface and changes follow [What counts as a breaking change](#what-counts-as-a-breaking-change).
+The command name is `peekpx` ([ADR 0009](adr/0009-package-and-command-name.md)). Once v0.1.0 ships, this document describes a public interface and changes follow [What counts as a breaking change](#what-counts-as-a-breaking-change).
 
 This page holds the rules every command shares. Per-command options, result fields and errors are in the [v0.1 specs](specs/README.md), checked against the [research of 18 December 2026](research/README.md).
 
@@ -20,7 +20,7 @@ From the first version checklist in [PLAN.md](../PLAN.md):
 | `contact-sheet IMAGE...` | Lay several images out on one sheet with labels. | Yes |
 | `annotate IMAGE` | Draw boxes, points or labels on regions. | Yes |
 | `blur IMAGE --region X,Y,W,H` | Blur a region, for example to hide private data before sharing. | Yes |
-| `convert IMAGE --to FORMAT` | Convert format and optimise file size. | Yes |
+| `convert IMAGE --out PATH` | Convert to PNG, WebP or JPEG, with the format taken from the extension, and optionally shrink. | Yes |
 | `doctor` | Report versions, supported formats and limits. | No |
 
 Planned after v0.1, only if the project continues: `measure`, distances between points, which PLAN.md describes but does not put on the first version checklist.
@@ -45,7 +45,7 @@ Every document has these top-level fields:
 | `ok` | boolean | `true` on success. |
 | `result` | object | Command-specific data. Present when `ok` is `true`. |
 | `error` | object | `code` (stable string) and `message` (human text). Present when `ok` is `false`. |
-| `warnings` | array | May be empty. The draft spec proposes objects with a stable `code` and a `message` instead of plain strings ([json-output.md](specs/json-output.md#warning-object)); to be agreed in milestone 0. |
+| `warnings` | array | May be empty. Objects with a stable `code` and a `message` ([json-output.md](specs/json-output.md#warning-object)). |
 
 Further rules:
 
@@ -53,10 +53,10 @@ Further rules:
 - Every size and coordinate is in integer pixels, and every region states which image it refers to.
 - Paths in output are as the user gave them, or absolute if the tool created the file.
 - Field order is stable, so output can be diffed, but parsers must not rely on it.
-- Each command's `result` shape will be documented with a JSON Schema file (JSON Schema 2020-12) shipped in the package and tested. The draft shapes are in the [command specs](specs/README.md#commands).
+- Each command's `result` shape is documented with a JSON Schema file (JSON Schema 2020-12) shipped in the package under `peekpx/schemas/` and checked by the snapshot tests. The shapes are described in the [command specs](specs/README.md#commands).
 - Stable `error.code` values and their exit codes are listed in [json-output.md](specs/json-output.md#error-codes).
 
-Example of the planned shape for `diff`:
+Example of the shape for `diff`:
 
 ```json
 {
@@ -107,7 +107,7 @@ Agents and scripts should ignore fields they do not know.
 | 5 | Output error: target exists without `--force`, or cannot be written. |
 | 70 | Internal error. Please report it as a bug. |
 
-Whether `diff` should signal differences through the exit code by default, as `diff` and `git diff --exit-code` do, is an open question.
+`diff` exits with 0 when the images were compared, whether or not they differ. It exits with 1 for differences only when `--exit-code` is given, as `git diff --exit-code` does.
 
 ## Coordinate conventions
 

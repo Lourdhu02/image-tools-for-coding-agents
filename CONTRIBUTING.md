@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest. The project is pre-release and has no code yet, so the most useful help right now is evidence and review, not pull requests with features.
+Thanks for your interest. The project is pre-release: the 0.1.0 code exists but has not been released or tested with real screenshots, so the most useful help right now is evidence and review, not pull requests with features.
 
 ## Before you start
 

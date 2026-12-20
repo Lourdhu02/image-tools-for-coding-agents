@@ -20,23 +20,23 @@ Derived from [PLAN.md](PLAN.md). The first version has a budget of about 40 hour
 
 From PLAN.md:
 
-- [ ] `inspect`: size, format, colour mode, metadata, and what each model tier will resize it to.
-- [ ] `zoom` / crop at native resolution.
-- [ ] `tile`: split a large image into tiles sized for the host.
-- [ ] `grid`: overlay a labelled coordinate grid on a separate copy.
-- [ ] `diff`: compare two images and return changed regions as JSON.
-- [ ] `contact-sheet`.
-- [ ] `annotate` and blur.
-- [ ] `convert` and optimise.
-- [ ] Every command returns JSON an agent can read.
-- [ ] A `doctor` command.
-- [ ] A `SKILL.md` in the Agent Skills format, plugin manifests for Claude Code and Codex, and marketplace files ([skill-and-mcp.md](docs/specs/skill-and-mcp.md)).
+- [x] `inspect`: size, format, colour mode, metadata, and what each model tier will resize it to.
+- [x] `zoom` / crop at native resolution.
+- [x] `tile`: split a large image into tiles sized for the host.
+- [x] `grid`: overlay a labelled coordinate grid on a separate copy.
+- [x] `diff`: compare two images and return changed regions as JSON.
+- [x] `contact-sheet`.
+- [x] `annotate` and blur.
+- [x] `convert` and optimise.
+- [x] Every command returns JSON an agent can read.
+- [x] A `doctor` command.
+- [ ] A `SKILL.md` in the Agent Skills format, plugin manifests for Claude Code and Codex, and marketplace files ([skill-and-mcp.md](docs/specs/skill-and-mcp.md)). The skill file and both plugin manifests exist; the marketplace files do not.
 - [ ] One-line install from PyPI (`uv tool install peekpx` or `uvx peekpx`).
-- [ ] Tests.
+- [x] Tests, on generated images only.
 
 Release plumbing needed before tagging:
 
-- [ ] `pyproject.toml` and `uv.lock` added; CI green on Linux, macOS and Windows.
+- [ ] `pyproject.toml` and `uv.lock` added; CI green on Linux, macOS and Windows. Both files exist; the checks have passed locally on Windows only.
 - [ ] PyPI trusted publisher and the `pypi` environment configured.
 - [ ] Private vulnerability reporting enabled on GitHub.
 - [ ] At least one release candidate installed from PyPI and checked on all three operating systems.

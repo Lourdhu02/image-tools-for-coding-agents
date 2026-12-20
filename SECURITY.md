@@ -37,7 +37,7 @@ Fixes are developed in a private GitHub security advisory and released as a new 
 
 ## Threat model
 
-The tool reads image files that may come from anywhere, writes files, and may be driven by an agent whose instructions can be influenced by the content it reads. These are the areas where reports are most useful. The tool does not exist yet, so the mitigations below are planned.
+The tool reads image files that may come from anywhere, writes files, and may be driven by an agent whose instructions can be influenced by the content it reads. These are the areas where reports are most useful. The mitigations below are in the unreleased 0.1.0 code, except those for the MCP server, which does not exist yet.
 
 ### Decoding untrusted images
 
