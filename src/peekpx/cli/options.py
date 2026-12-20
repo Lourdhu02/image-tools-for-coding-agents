@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import NoReturn
 
 from peekpx import __version__
-from peekpx.commands import grid, inspect, tile, zoom
+from peekpx.commands import diff, grid, inspect, tile, zoom
 from peekpx.core.errors import CommandOutcome, ErrorCode, PeekpxError
 from peekpx.core.loading import DEFAULT_MAX_PIXELS
 from peekpx.core.regions import parse_region
@@ -210,6 +210,82 @@ def execute_grid(arguments: argparse.Namespace) -> CommandOutcome:
     )
 
 
+def configure_diff(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("before", help="the earlier image")
+    parser.add_argument("after", help="the later image, same size")
+    parser.add_argument(
+        "--threshold",
+        type=int,
+        default=diff.DEFAULT_THRESHOLD,
+        metavar="N",
+        help=f"largest per-channel difference still unchanged, 0 to 255 "
+        f"(default {diff.DEFAULT_THRESHOLD})",
+    )
+    parser.add_argument(
+        "--cell",
+        type=int,
+        default=diff.DEFAULT_CELL,
+        metavar="N",
+        help=f"cell size in pixels for grouping changes (default {diff.DEFAULT_CELL})",
+    )
+    parser.add_argument(
+        "--merge-gap",
+        type=int,
+        default=diff.DEFAULT_MERGE_GAP,
+        metavar="N",
+        help=f"join regions within N cells (default {diff.DEFAULT_MERGE_GAP})",
+    )
+    parser.add_argument(
+        "--min-pixels",
+        type=int,
+        default=diff.DEFAULT_MIN_PIXELS,
+        metavar="N",
+        help=f"drop regions with fewer changed pixels (default {diff.DEFAULT_MIN_PIXELS})",
+    )
+    parser.add_argument(
+        "--max-regions",
+        type=int,
+        default=diff.DEFAULT_MAX_REGIONS,
+        metavar="N",
+        help=f"keep the N largest regions (default {diff.DEFAULT_MAX_REGIONS})",
+    )
+    parser.add_argument(
+        "--ignore",
+        type=parse_region,
+        action="append",
+        default=[],
+        metavar="X,Y,W,H",
+        help="region to leave out of the comparison, repeatable",
+    )
+    parser.add_argument(
+        "--out", default=None, metavar="PATH", help="write a diff image, .png or .webp"
+    )
+    parser.add_argument(
+        "--exit-code", action="store_true", help="exit with 1 when any region is found"
+    )
+    add_shared_options(parser)
+
+
+def execute_diff(arguments: argparse.Namespace) -> CommandOutcome:
+    return diff.run(
+        diff.DiffOptions(
+            before=arguments.before,
+            after=arguments.after,
+            threshold=arguments.threshold,
+            cell=arguments.cell,
+            merge_gap=arguments.merge_gap,
+            min_pixels=arguments.min_pixels,
+            max_regions=arguments.max_regions,
+            ignore=arguments.ignore,
+            out=arguments.out,
+            exit_code=arguments.exit_code,
+            force=arguments.force,
+            max_pixels=arguments.max_pixels,
+            orient=not arguments.no_orient,
+        )
+    )
+
+
 COMMAND_SPECS: tuple[CommandSpec, ...] = (
     CommandSpec(
         "inspect",
@@ -238,6 +314,13 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         "peekpx grid screenshot.png --out grid.png",
         configure_grid,
         execute_grid,
+    ),
+    CommandSpec(
+        "diff",
+        "compare two images of the same size and list the changed regions",
+        "peekpx diff before.png after.png --out diff.png",
+        configure_diff,
+        execute_diff,
     ),
 )
 COMMANDS = {spec.name: spec for spec in COMMAND_SPECS}
