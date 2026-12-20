@@ -66,3 +66,25 @@ def make_png_header(tmp_path: Path) -> Callable[[int, int], str]:
         return str(path)
 
     return factory
+
+
+CliResult = tuple[int, dict[str, Any], str]
+
+
+@pytest.fixture
+def run_cli() -> Callable[..., CliResult]:
+    import io
+    import json
+
+    from peekpx.cli.main import main
+
+    def runner(*arguments: str) -> CliResult:
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        exit_code = main(list(arguments), stdout=stdout, stderr=stderr)
+        text = stdout.getvalue()
+        document = json.loads(text)
+        assert text.count("\n") == len(json.dumps(document, indent=2).splitlines())
+        return exit_code, document, stderr.getvalue()
+
+    return runner

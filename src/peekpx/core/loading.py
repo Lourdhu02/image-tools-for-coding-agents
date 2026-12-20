@@ -110,6 +110,7 @@ class ImageHeader:
     stored_height: int
     mode: str
     frames: int
+    animated: bool
     file_bytes: int
     exif_orientation: int | None
     orient: bool
@@ -256,6 +257,7 @@ def read_header(
         stored_height=handle.height,
         mode=handle.mode,
         frames=frames,
+        animated=bool(getattr(handle, "is_animated", False)),
         file_bytes=Path(path).stat().st_size,
         exif_orientation=read_exif_orientation(exif),
         orient=orient,

@@ -56,11 +56,11 @@ A later addition for hosts that prefer MCP tools to shell commands. Each tool ma
 | Folder | Module role | Spec it implements | ADR |
 |---|---|---|---|
 | `src/peekpx/core/` | Loading, limits, orientation, regions, envelope, errors, safe output paths | [json-output.md](specs/json-output.md) | [0003](adr/0003-json-output-is-the-public-contract.md), [0007](adr/0007-dependency-policy.md) |
-| [src/peekpx/commands/](../src/peekpx/commands/README.md) | One module per command | [specs/commands/](specs/README.md#commands) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
+| `src/peekpx/commands/` | One module per command | [specs/commands/](specs/README.md#commands) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
 | [src/peekpx/diff/](../src/peekpx/diff/README.md) | Difference mask, cells, regions | [diff.md](specs/commands/diff.md) | [0006](adr/0006-diff-method.md) |
 | `src/peekpx/tiling/` | Tile, grid and sheet layout; fit profiles | [tile.md](specs/commands/tile.md), [fit-profiles.md](specs/fit-profiles.md) | - |
 | [src/peekpx/render/](../src/peekpx/render/README.md) | Grid overlay, marks, contact sheet, hiding regions, diff image, fonts | [grid.md](specs/commands/grid.md), [annotate.md](specs/commands/annotate.md), [blur.md](specs/commands/blur.md) | - |
-| [src/peekpx/cli/](../src/peekpx/cli/README.md) | Entry point, options, JSON printing, exit codes | [CLI-CONTRACT.md](CLI-CONTRACT.md) | [0003](adr/0003-json-output-is-the-public-contract.md) |
+| `src/peekpx/cli/` | Entry point, options, JSON printing, exit codes | [CLI-CONTRACT.md](CLI-CONTRACT.md) | [0003](adr/0003-json-output-is-the-public-contract.md) |
 | [src/peekpx/mcp_server/](../src/peekpx/mcp_server/README.md) | Optional MCP server | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
 | [src/peekpx/schemas/](../src/peekpx/schemas/README.md) | JSON Schema per command | [json-output.md](specs/json-output.md#schema-files) | [0003](adr/0003-json-output-is-the-public-contract.md) |
 | [skill/](../skill/README.md) | Skill folder and plugin manifests | [skill-and-mcp.md](specs/skill-and-mcp.md) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md), [0009](adr/0009-package-and-command-name.md) |
