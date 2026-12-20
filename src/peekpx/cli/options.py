@@ -6,10 +6,11 @@ from dataclasses import dataclass
 from typing import NoReturn
 
 from peekpx import __version__
-from peekpx.commands import inspect, zoom
+from peekpx.commands import grid, inspect, tile, zoom
 from peekpx.core.errors import CommandOutcome, ErrorCode, PeekpxError
 from peekpx.core.loading import DEFAULT_MAX_PIXELS
 from peekpx.core.regions import parse_region
+from peekpx.render.colours import AUTO
 from peekpx.tiling.fit_profiles import PROFILE_NAMES
 
 
@@ -121,6 +122,94 @@ def execute_zoom(arguments: argparse.Namespace) -> CommandOutcome:
     )
 
 
+def configure_tile(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("image", help="image file")
+    parser.add_argument(
+        "--out-dir", required=True, metavar="DIR", help="directory for tiles, created if missing"
+    )
+    parser.add_argument(
+        "--size",
+        type=int,
+        default=tile.DEFAULT_TILE_SIZE,
+        metavar="N",
+        help=f"tile width and height in source pixels (default {tile.DEFAULT_TILE_SIZE})",
+    )
+    add_fit_option(parser, None, "use the largest square tile that fits this profile")
+    parser.add_argument(
+        "--overlap",
+        type=int,
+        default=tile.DEFAULT_OVERLAP,
+        metavar="N",
+        help=f"pixels shared by neighbouring tiles (default {tile.DEFAULT_OVERLAP})",
+    )
+    parser.add_argument(
+        "--format", choices=tuple(tile.TILE_FORMATS), default="png", help="tile file format"
+    )
+    parser.add_argument(
+        "--max-tiles",
+        type=int,
+        default=tile.DEFAULT_MAX_TILES,
+        metavar="N",
+        help=f"refuse to write more tiles than this (default {tile.DEFAULT_MAX_TILES})",
+    )
+    add_shared_options(parser)
+
+
+def execute_tile(arguments: argparse.Namespace) -> CommandOutcome:
+    return tile.run(
+        tile.TileOptions(
+            image=arguments.image,
+            out_dir=arguments.out_dir,
+            size=arguments.size,
+            fit=arguments.fit,
+            overlap=arguments.overlap,
+            format=arguments.format,
+            max_tiles=arguments.max_tiles,
+            force=arguments.force,
+            max_pixels=arguments.max_pixels,
+            orient=not arguments.no_orient,
+        )
+    )
+
+
+def configure_grid(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("image", help="image file")
+    parser.add_argument("--out", required=True, metavar="PATH", help="output file, .png or .webp")
+    parser.add_argument(
+        "--step", type=int, default=None, metavar="N", help="grid spacing in source pixels"
+    )
+    parser.add_argument(
+        "--region",
+        type=parse_region,
+        default=None,
+        metavar="X,Y,W,H",
+        help="draw the grid on this crop, labelled in source coordinates",
+    )
+    parser.add_argument(
+        "--labels", choices=grid.LABEL_STYLES, default="edges", help="label the lines or not"
+    )
+    parser.add_argument(
+        "--colour", default=AUTO, help="auto, a colour name or #rrggbb (default auto)"
+    )
+    add_shared_options(parser)
+
+
+def execute_grid(arguments: argparse.Namespace) -> CommandOutcome:
+    return grid.run(
+        grid.GridOptions(
+            image=arguments.image,
+            out=arguments.out,
+            step=arguments.step,
+            region=arguments.region,
+            labels=arguments.labels,
+            colour=arguments.colour,
+            force=arguments.force,
+            max_pixels=arguments.max_pixels,
+            orient=not arguments.no_orient,
+        )
+    )
+
+
 COMMAND_SPECS: tuple[CommandSpec, ...] = (
     CommandSpec(
         "inspect",
@@ -135,6 +224,20 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         "peekpx zoom screenshot.png --region 1200,340,200,80 --scale 2 --out crop.png",
         configure_zoom,
         execute_zoom,
+    ),
+    CommandSpec(
+        "tile",
+        "split an image into tiles sized for the host, with their source regions",
+        "peekpx tile large.png --out-dir tiles",
+        configure_tile,
+        execute_tile,
+    ),
+    CommandSpec(
+        "grid",
+        "write a copy with a coordinate grid labelled in source pixels",
+        "peekpx grid screenshot.png --out grid.png",
+        configure_grid,
+        execute_grid,
     ),
 )
 COMMANDS = {spec.name: spec for spec in COMMAND_SPECS}
