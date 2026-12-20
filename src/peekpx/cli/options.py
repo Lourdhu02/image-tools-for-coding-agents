@@ -12,6 +12,7 @@ from peekpx.commands import (
     contact_sheet,
     convert,
     diff,
+    doctor,
     grid,
     inspect,
     tile,
@@ -496,6 +497,14 @@ def execute_convert(arguments: argparse.Namespace) -> CommandOutcome:
     )
 
 
+def configure_doctor(parser: argparse.ArgumentParser) -> None:
+    parser.set_defaults()
+
+
+def execute_doctor(arguments: argparse.Namespace) -> CommandOutcome:
+    return doctor.run()
+
+
 COMMAND_SPECS: tuple[CommandSpec, ...] = (
     CommandSpec(
         "inspect",
@@ -559,6 +568,13 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         "peekpx convert scan.tiff --out scan.png",
         configure_convert,
         execute_convert,
+    ),
+    CommandSpec(
+        "doctor",
+        "report versions, supported formats, limits and installation checks",
+        "peekpx doctor",
+        configure_doctor,
+        execute_doctor,
     ),
 )
 COMMANDS = {spec.name: spec for spec in COMMAND_SPECS}
