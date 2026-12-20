@@ -22,7 +22,6 @@ class ProfileKind(Enum):
 class FitProfile:
     name: str
     kind: ProfileKind
-    source: str
     longest_side: int | None = None
     patch_size: int | None = None
     patch_budget: int | None = None
@@ -36,7 +35,6 @@ PROFILES: tuple[FitProfile, ...] = (
     FitProfile(
         name="anthropic-standard",
         kind=ProfileKind.PATCH_BUDGET,
-        source="https://platform.claude.com/docs/en/build-with-claude/vision",
         longest_side=1568,
         patch_size=28,
         patch_budget=1568,
@@ -44,7 +42,6 @@ PROFILES: tuple[FitProfile, ...] = (
     FitProfile(
         name="anthropic-high",
         kind=ProfileKind.PATCH_BUDGET,
-        source="https://platform.claude.com/docs/en/build-with-claude/vision",
         longest_side=2576,
         patch_size=28,
         patch_budget=4784,
@@ -52,7 +49,6 @@ PROFILES: tuple[FitProfile, ...] = (
     FitProfile(
         name="openai-high",
         kind=ProfileKind.PATCH_BUDGET,
-        source="https://developers.openai.com/api/docs/guides/images-vision",
         longest_side=2048,
         patch_size=32,
         patch_budget=2500,
@@ -60,7 +56,6 @@ PROFILES: tuple[FitProfile, ...] = (
     FitProfile(
         name="openai-original",
         kind=ProfileKind.PATCH_BUDGET,
-        source="https://developers.openai.com/api/docs/guides/images-vision",
         longest_side=6000,
         patch_size=32,
         patch_budget=10000,
@@ -68,7 +63,6 @@ PROFILES: tuple[FitProfile, ...] = (
     FitProfile(
         name="gemini",
         kind=ProfileKind.TILES,
-        source="https://aistudio.google.com/docs/image-understanding",
         tile_size=768,
         tokens_per_tile=258,
         small_image_side=384,
@@ -76,11 +70,10 @@ PROFILES: tuple[FitProfile, ...] = (
     FitProfile(
         name="opencode-default",
         kind=ProfileKind.LONG_EDGE,
-        source="https://opencode.ai/docs/attachments.md",
         longest_side=2000,
         encoded_byte_budget=5 * 1024 * 1024,
     ),
-    FitProfile(name=NO_PROFILE, kind=ProfileKind.NONE, source=""),
+    FitProfile(name=NO_PROFILE, kind=ProfileKind.NONE),
 )
 
 PROFILES_BY_NAME = {profile.name: profile for profile in PROFILES}
