@@ -6,7 +6,17 @@ from dataclasses import dataclass
 from typing import NoReturn
 
 from peekpx import __version__
-from peekpx.commands import annotate, blur, contact_sheet, diff, grid, inspect, tile, zoom
+from peekpx.commands import (
+    annotate,
+    blur,
+    contact_sheet,
+    convert,
+    diff,
+    grid,
+    inspect,
+    tile,
+    zoom,
+)
 from peekpx.core.errors import CommandOutcome, ErrorCode, PeekpxError
 from peekpx.core.loading import DEFAULT_MAX_PIXELS
 from peekpx.core.regions import parse_region
@@ -437,6 +447,55 @@ def execute_blur(arguments: argparse.Namespace) -> CommandOutcome:
     )
 
 
+def configure_convert(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("image", help="image file")
+    parser.add_argument(
+        "--out", required=True, metavar="PATH", help="output file, .png, .webp or .jpg"
+    )
+    parser.add_argument(
+        "--quality",
+        type=int,
+        default=convert.DEFAULT_QUALITY,
+        metavar="N",
+        help=f"JPEG and lossy WebP quality, 1 to 100 (default {convert.DEFAULT_QUALITY})",
+    )
+    parser.add_argument(
+        "--lossless",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="lossless WebP (default on for PNG and WebP)",
+    )
+    parser.add_argument(
+        "--max-edge",
+        type=int,
+        default=None,
+        metavar="N",
+        help="shrink so the longest side is at most N pixels",
+    )
+    add_fit_option(parser, None, "shrink to this profile's size and report the fit")
+    parser.add_argument(
+        "--keep-metadata", action="store_true", help="keep EXIF and ICC data (default off)"
+    )
+    add_shared_options(parser)
+
+
+def execute_convert(arguments: argparse.Namespace) -> CommandOutcome:
+    return convert.run(
+        convert.ConvertOptions(
+            image=arguments.image,
+            out=arguments.out,
+            quality=arguments.quality,
+            lossless=arguments.lossless,
+            max_edge=arguments.max_edge,
+            fit=arguments.fit,
+            keep_metadata=arguments.keep_metadata,
+            force=arguments.force,
+            max_pixels=arguments.max_pixels,
+            orient=not arguments.no_orient,
+        )
+    )
+
+
 COMMAND_SPECS: tuple[CommandSpec, ...] = (
     CommandSpec(
         "inspect",
@@ -493,6 +552,13 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         "peekpx blur screenshot.png --region 40,600,300,24 --out safe.png",
         configure_blur,
         execute_blur,
+    ),
+    CommandSpec(
+        "convert",
+        "convert to PNG, WebP or JPEG, optionally shrinking to a size or fit profile",
+        "peekpx convert scan.tiff --out scan.png",
+        configure_convert,
+        execute_convert,
     ),
 )
 COMMANDS = {spec.name: spec for spec in COMMAND_SPECS}

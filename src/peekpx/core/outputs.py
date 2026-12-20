@@ -9,7 +9,7 @@ from typing import Any
 
 from PIL import Image
 
-from peekpx.core.errors import ErrorCode, PeekpxError
+from peekpx.core.errors import CommandWarning, ErrorCode, PeekpxError, WarningCode
 
 FORMATS_BY_SUFFIX = {".png": "PNG", ".webp": "WEBP", ".jpg": "JPEG", ".jpeg": "JPEG"}
 SUFFIX_BY_FORMAT = {"PNG": "png", "WEBP": "webp", "JPEG": "jpg"}
@@ -208,3 +208,10 @@ def save_image(
         "bytes": target.path.stat().st_size,
     }
     return SavedImage(output, alpha_dropped)
+
+
+def alpha_dropped_warning(path: str) -> CommandWarning:
+    return CommandWarning(
+        WarningCode.ALPHA_DROPPED,
+        f"JPEG has no transparency; transparent pixels in {path} were placed on white",
+    )

@@ -2,9 +2,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from peekpx.core.errors import CommandOutcome, CommandWarning, ErrorCode, PeekpxError, WarningCode
+from peekpx.core.errors import CommandOutcome, ErrorCode, PeekpxError
 from peekpx.core.loading import DEFAULT_MAX_PIXELS, load_image
-from peekpx.core.outputs import ALL_OUTPUT_FORMATS, prepare_output, save_image
+from peekpx.core.outputs import (
+    ALL_OUTPUT_FORMATS,
+    alpha_dropped_warning,
+    prepare_output,
+    save_image,
+)
 from peekpx.core.regions import Region, place_region
 from peekpx.render.redact import FILL, METHODS, hide_regions
 
@@ -25,13 +30,6 @@ class BlurOptions:
     max_pixels: int = DEFAULT_MAX_PIXELS
     orient: bool = True
     memory_budget: int | None = None
-
-
-def alpha_dropped_warning(path: str) -> CommandWarning:
-    return CommandWarning(
-        WarningCode.ALPHA_DROPPED,
-        f"JPEG has no transparency; transparent pixels in {path} were placed on white",
-    )
 
 
 def run(options: BlurOptions) -> CommandOutcome:
