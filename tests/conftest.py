@@ -88,3 +88,33 @@ def run_cli() -> Callable[..., CliResult]:
         return exit_code, document, stderr.getvalue()
 
     return runner
+
+
+def pattern_image(size: tuple[int, int], mode: str = "RGB") -> Image.Image:
+    width, height = size
+    image = Image.new("RGB", size)
+    image.putdata(
+        [
+            ((x * 7) % 256, (y * 11) % 256, (x + y) % 256)
+            for y in range(height)
+            for x in range(width)
+        ]
+    )
+    return image.convert(mode)
+
+
+@pytest.fixture
+def make_pattern(tmp_path: Path) -> Callable[..., str]:
+    def factory(
+        name: str = "pattern.png", size: tuple[int, int] = (64, 48), **save_options: Any
+    ) -> str:
+        path = tmp_path / name
+        pattern_image(size).save(path, **save_options)
+        return str(path)
+
+    return factory
+
+
+def read_rgb(path: str | Path) -> Image.Image:
+    with Image.open(path) as image:
+        return image.convert("RGB").copy()

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
-from peekpx.core.errors import ErrorCode, PeekpxError
+from peekpx.core.errors import CommandWarning, ErrorCode, PeekpxError, WarningCode
 
 PROFILES_CHECKED_ON = "2026-12-18"
 NO_PROFILE = "none"
@@ -233,3 +233,15 @@ def largest_square_that_fits(profile: FitProfile, ceiling: int = 16_383) -> int 
     while side > 1 and not check_fit(profile, side, side).fits:
         side -= 1
     return side
+
+
+def exceeds_fit_warnings(check: FitCheck, what: str) -> list[CommandWarning]:
+    if check.fits:
+        return []
+    return [
+        CommandWarning(
+            WarningCode.EXCEEDS_FIT,
+            f"{what} will be resized by {check.profile} to "
+            f"{check.resized_width} x {check.resized_height}",
+        )
+    ]

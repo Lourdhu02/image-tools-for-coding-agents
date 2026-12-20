@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import warnings
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -297,14 +297,18 @@ def inspect_header(path: str, max_pixels: int, orient: bool = True) -> ImageHead
 
 def load_image(
     path: str,
+    *,
     max_pixels: int = DEFAULT_MAX_PIXELS,
     orient: bool = True,
     memory_copies: int = 2,
     memory_budget: int | None = None,
+    before_decode: Callable[[ImageHeader], None] | None = None,
 ) -> LoadedImage:
     budget = default_memory_budget() if memory_budget is None else memory_budget
     with open_image(path, max_pixels, orient) as handle:
         header = read_header(handle, path, max_pixels, orient)
+        if before_decode is not None:
+            before_decode(header)
         require_memory(
             estimate_decoded_bytes(header.stored_width, header.stored_height, memory_copies),
             budget,
