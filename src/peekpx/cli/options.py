@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import NoReturn
 
 from peekpx import __version__
-from peekpx.commands import diff, grid, inspect, tile, zoom
+from peekpx.commands import contact_sheet, diff, grid, inspect, tile, zoom
 from peekpx.core.errors import CommandOutcome, ErrorCode, PeekpxError
 from peekpx.core.loading import DEFAULT_MAX_PIXELS
 from peekpx.core.regions import parse_region
@@ -286,6 +286,53 @@ def execute_diff(arguments: argparse.Namespace) -> CommandOutcome:
     )
 
 
+def configure_contact_sheet(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("images", nargs="+", metavar="IMAGE", help="two or more image files")
+    parser.add_argument("--out", required=True, metavar="PATH", help="output file, .png or .webp")
+    parser.add_argument(
+        "--columns", type=int, default=None, metavar="N", help="columns (default: most square)"
+    )
+    parser.add_argument(
+        "--cell",
+        type=int,
+        default=contact_sheet.DEFAULT_CELL,
+        metavar="N",
+        help=f"longest side of each cell in pixels (default {contact_sheet.DEFAULT_CELL})",
+    )
+    parser.add_argument(
+        "--labels",
+        choices=contact_sheet.LABEL_STYLES,
+        default="index",
+        help="label cells by index, by file name, or not at all",
+    )
+    add_fit_option(parser, None, "warn if this profile will resize the sheet")
+    parser.add_argument(
+        "--max-images",
+        type=int,
+        default=contact_sheet.DEFAULT_MAX_IMAGES,
+        metavar="N",
+        help=f"refuse more inputs than this (default {contact_sheet.DEFAULT_MAX_IMAGES})",
+    )
+    add_shared_options(parser)
+
+
+def execute_contact_sheet(arguments: argparse.Namespace) -> CommandOutcome:
+    return contact_sheet.run(
+        contact_sheet.ContactSheetOptions(
+            images=arguments.images,
+            out=arguments.out,
+            columns=arguments.columns,
+            cell=arguments.cell,
+            labels=arguments.labels,
+            fit=arguments.fit,
+            max_images=arguments.max_images,
+            force=arguments.force,
+            max_pixels=arguments.max_pixels,
+            orient=not arguments.no_orient,
+        )
+    )
+
+
 COMMAND_SPECS: tuple[CommandSpec, ...] = (
     CommandSpec(
         "inspect",
@@ -321,6 +368,13 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         "peekpx diff before.png after.png --out diff.png",
         configure_diff,
         execute_diff,
+    ),
+    CommandSpec(
+        "contact-sheet",
+        "lay several images out on one labelled sheet",
+        "peekpx contact-sheet a.png b.png c.png --out sheet.png",
+        configure_contact_sheet,
+        execute_contact_sheet,
     ),
 )
 COMMANDS = {spec.name: spec for spec in COMMAND_SPECS}
