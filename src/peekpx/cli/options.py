@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import NoReturn
 
 from peekpx import __version__
-from peekpx.commands import contact_sheet, diff, grid, inspect, tile, zoom
+from peekpx.commands import annotate, contact_sheet, diff, grid, inspect, tile, zoom
 from peekpx.core.errors import CommandOutcome, ErrorCode, PeekpxError
 from peekpx.core.loading import DEFAULT_MAX_PIXELS
 from peekpx.core.regions import parse_region
@@ -333,6 +333,61 @@ def execute_contact_sheet(arguments: argparse.Namespace) -> CommandOutcome:
     )
 
 
+def configure_annotate(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("image", help="image file")
+    parser.add_argument("--out", required=True, metavar="PATH", help="output file, .png or .webp")
+    parser.add_argument(
+        "--box",
+        type=annotate.parse_box_mark,
+        action="append",
+        default=[],
+        metavar="X,Y,W,H[:LABEL]",
+        help="rectangle with an optional label, repeatable",
+    )
+    parser.add_argument(
+        "--point",
+        type=annotate.parse_point_mark,
+        action="append",
+        default=[],
+        metavar="X,Y[:LABEL]",
+        help="marker with an optional label, repeatable",
+    )
+    parser.add_argument(
+        "--regions-from",
+        default=None,
+        metavar="FILE",
+        help="draw the regions of a saved diff result, labelled by id",
+    )
+    parser.add_argument(
+        "--colour", default=AUTO, help="auto, a colour name or #rrggbb (default auto)"
+    )
+    parser.add_argument(
+        "--line-width",
+        type=int,
+        default=annotate.DEFAULT_LINE_WIDTH,
+        metavar="N",
+        help=f"line width in pixels (default {annotate.DEFAULT_LINE_WIDTH})",
+    )
+    add_shared_options(parser)
+
+
+def execute_annotate(arguments: argparse.Namespace) -> CommandOutcome:
+    return annotate.run(
+        annotate.AnnotateOptions(
+            image=arguments.image,
+            out=arguments.out,
+            boxes=arguments.box,
+            points=arguments.point,
+            regions_from=arguments.regions_from,
+            colour=arguments.colour,
+            line_width=arguments.line_width,
+            force=arguments.force,
+            max_pixels=arguments.max_pixels,
+            orient=not arguments.no_orient,
+        )
+    )
+
+
 COMMAND_SPECS: tuple[CommandSpec, ...] = (
     CommandSpec(
         "inspect",
@@ -375,6 +430,13 @@ COMMAND_SPECS: tuple[CommandSpec, ...] = (
         "peekpx contact-sheet a.png b.png c.png --out sheet.png",
         configure_contact_sheet,
         execute_contact_sheet,
+    ),
+    CommandSpec(
+        "annotate",
+        "draw boxes, points and labels on a copy of an image",
+        'peekpx annotate screenshot.png --box "1200,340,200,80:Save button" --out marked.png',
+        configure_annotate,
+        execute_annotate,
     ),
 )
 COMMANDS = {spec.name: spec for spec in COMMAND_SPECS}
