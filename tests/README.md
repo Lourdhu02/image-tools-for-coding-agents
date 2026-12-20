@@ -4,7 +4,7 @@
 
 | Folder | Kind of test |
 |---|---|
-| [unit/](unit/README.md) | Pure functions in `core`, `diff` and `tiling`, on tiny images built in the test. |
+| `unit/` | Pure functions in `core`, `diff` and `tiling`, on tiny images built in the test. |
 | [golden/](golden/README.md) | Commands that write images, compared with stored expected images. |
 | [snapshots/](snapshots/README.md) | JSON output of every command, compared with stored snapshots and validated against the schemas. |
 | [integration/](integration/README.md) | The CLI run as a subprocess; skill and MCP sync checks. |

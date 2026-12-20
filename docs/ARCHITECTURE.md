@@ -55,7 +55,7 @@ A later addition for hosts that prefer MCP tools to shell commands. Each tool ma
 
 | Folder | Module role | Spec it implements | ADR |
 |---|---|---|---|
-| [src/peekpx/core/](../src/peekpx/core/README.md) | Loading, limits, orientation, regions, envelope, errors, safe output paths | [json-output.md](specs/json-output.md) | [0003](adr/0003-json-output-is-the-public-contract.md), [0007](adr/0007-dependency-policy.md) |
+| `src/peekpx/core/` | Loading, limits, orientation, regions, envelope, errors, safe output paths | [json-output.md](specs/json-output.md) | [0003](adr/0003-json-output-is-the-public-contract.md), [0007](adr/0007-dependency-policy.md) |
 | [src/peekpx/commands/](../src/peekpx/commands/README.md) | One module per command | [specs/commands/](specs/README.md#commands) | [0004](adr/0004-cli-first-with-thin-skill-and-mcp-layers.md) |
 | [src/peekpx/diff/](../src/peekpx/diff/README.md) | Difference mask, cells, regions | [diff.md](specs/commands/diff.md) | [0006](adr/0006-diff-method.md) |
 | [src/peekpx/tiling/](../src/peekpx/tiling/README.md) | Tile, grid and sheet layout; fit profiles | [tile.md](specs/commands/tile.md), [fit-profiles.md](specs/fit-profiles.md) | - |
